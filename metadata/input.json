@@ -1,0 +1,47 @@
+{
+  "input": {
+    "magic": "APF_VER_1",
+    "controllers": [
+      {
+        "type": "default",
+        "mappings": [
+          {
+            "id": 0,
+            "name": "A",
+            "key": "pad_btn_a"
+          },
+          {
+            "id": 1,
+            "name": "B",
+            "key": "pad_btn_b"
+          },
+          {
+            "id": 2,
+            "name": "C",
+            "key": "pad_btn_x"
+          },
+          {
+            "id": 3,
+            "name": "P (Pause)",
+            "key": "pad_btn_start"
+          },
+          {
+            "id": 4,
+            "name": "X",
+            "key": "pad_btn_select"
+          },
+          {
+            "id": 5,
+            "name": "R",
+            "key": "pad_trig_r"
+          },
+          {
+            "id": 6,
+            "name": "L",
+            "key": "pad_trig_l"
+          }
+        ]
+      }
+    ]
+  }
+}

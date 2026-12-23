@@ -1,0 +1,80 @@
+{
+  "data": {
+    "magic": "APF_VER_1",
+    "data_slots": [
+      {
+        "name": "Game",
+        "id": 0,
+        "required": true,
+        "parameters": "0x189",
+        "nonvolatile": false,
+        "deferload": true,
+        "extensions": [
+          "iso",
+          "cue"
+        ],
+        "size_maximum": 1058044848,
+        "address": "0x30000000"
+      },
+      {
+        "name": "3DO BIOS",
+        "id": 1,
+        "required": false,
+        "parameters": "0x08",
+        "nonvolatile": false,
+        "deferload": false,
+        "filename": "cd_bios.rom",
+        "extensions": [
+          "rom",
+          "bin"
+        ],
+        "size_exact": 1048576,
+        "size_maximum": 1048576,
+        "address": "0x10000000"
+      },
+      {
+        "name": "Game NVRAM",
+        "id": 2,
+        "required": false,
+        "parameters": "0x24",
+        "nonvolatile": true,
+        "deferload": false,
+        "extensions": [
+          "sav"
+        ],
+        "size_exact": 32768,
+        "size_maximum": 32768,
+        "address": "0x20000000"
+      },
+      {
+        "name": "Disc stream",
+        "id": 3,
+        "required": false,
+        "parameters": "0x08",
+        "nonvolatile": false,
+        "deferload": true,
+        "extensions": [
+          "bin",
+          "iso",
+          "cue"
+        ],
+        "size_maximum": 1058044848,
+        "address": "0x32000000"
+      },
+      {
+        "name": "Disc",
+        "id": 4,
+        "required": false,
+        "parameters": "0x09",
+        "nonvolatile": false,
+        "deferload": true,
+        "extensions": [
+          "iso",
+          "cue"
+        ],
+        "size_maximum": 1058044848,
+        "address": "0x37000000"
+      }
+    ]
+  }
+}

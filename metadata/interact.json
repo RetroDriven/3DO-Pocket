@@ -1,0 +1,86 @@
+{
+  "interact": {
+    "magic": "APF_VER_1",
+    "variables": [
+      {
+        "name": "Screen Size",
+        "id": 1,
+        "type": "list",
+        "enabled": true,
+        "address": "0x33000000",
+        "persist": true,
+        "defaultval": 0,
+        "options": [
+          {
+            "name": "Stretch to Fill",
+            "value": 0
+          },
+          {
+            "name": "Original 4:3",
+            "value": 1
+          },
+          {
+            "name": "Crop to 4:3",
+            "value": 2
+          },
+          {
+            "name": "Crop + Stretch",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "name": "CD",
+        "id": 4,
+        "type": "number_u32",
+        "enabled": false,
+        "address": "0x36000000"
+      },
+      {
+        "name": "RD",
+        "id": 5,
+        "type": "number_u32",
+        "enabled": false,
+        "address": "0x36000004"
+      },
+      {
+        "name": "LBA",
+        "id": 6,
+        "type": "number_u32",
+        "enabled": false,
+        "address": "0x36000008"
+      },
+      {
+        "name": "PC",
+        "id": 7,
+        "type": "number_u32",
+        "enabled": false,
+        "address": "0x3600000C"
+      },
+      {
+        "name": "CPU",
+        "id": 8,
+        "type": "number_u32",
+        "enabled": false,
+        "address": "0x36000010"
+      },
+      {
+        "name": "Reset Game",
+        "id": 3,
+        "type": "action",
+        "enabled": true,
+        "address": "0x35000000",
+        "value": 1
+      },
+      {
+        "name": "Reset Core to BIOS",
+        "id": 2,
+        "type": "action",
+        "enabled": true,
+        "address": "0x34000000",
+        "value": 1
+      }
+    ],
+    "messages": []
+  }
+}
