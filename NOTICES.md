@@ -18,4 +18,8 @@ The Pocket project is based on [open-fpga/core-template at da3a021](https://gith
 
 RetroDriven adapted the console for the Pocket Cyclone V FPGA. Changes include the ARM and MADAM timing paths, external video memory, SDRAM read-ahead, buffered writes, display scaling, audio timing, media changes and watchdog reset handling. The Pocket integration connects the port to the framework, controller, file picker and per-game saves.
 
-This is an independent port. These notes record component origins and do not grant a new project-wide license. The release excludes console firmware and disc images.
+This is an independent port. These notes record component origins and do not grant a new project-wide license. The release excludes retail firmware and disc images.
+
+## Opera Boot
+
+The separate boot ROM is based on [Opera Boot, release 2026-11-30](https://github.com/trapexit/opera-boot/tree/f218d9f49ee47c261df8d015ec40c83ca5019766). RetroDriven replaced the startup artwork and adjusted the build on December 24, 2026. See the [source and rebuild instructions](opera-boot/README.md) and [GPL version 2](opera-boot/LICENSE). The install ZIP includes the matching source archive and license notice in `Cores/RetroDriven.3DO/`. The ROM runs independently of the FPGA configuration. It loads the operating system supplied by the disc.

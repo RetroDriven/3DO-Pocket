@@ -351,6 +351,7 @@ end
     wire    [31:0]  dataslot_requestwrite_size;
     wire            dataslot_requestwrite_ack = dataslot_requestwrite;
     wire            dataslot_requestwrite_ok =
+        dataslot_requestwrite_id==5 ? (dataslot_requestwrite_size==131072) :
         dataslot_requestwrite_id==1 ? (dataslot_requestwrite_size==1048576) :
         dataslot_requestwrite_id==2 ? (dataslot_requestwrite_size==32768 || dataslot_requestwrite_size==0) :
         // The deferred slots can be revisited by a host restart.
@@ -816,10 +817,16 @@ wire [7:0] dbg_flags,dbg_state;
 wire post_valid;
 wire [31:0] post_cause,post_addr,post_want,post_got,post_code;
 wire vram_wait=early_l || early_r || wait_l || wait_r || busy_l || busy_r;
+// Seal the ROM after initial setup, including across warm APF reloads.
+reg boot_sealed=0;
+always @(posedge clk_74a) begin
+    if(!ps_ready) boot_sealed<=0;
+    else if(dataslot_allcomplete && image_in_ram) boot_sealed<=1;
+end
 pocket_bios bootrom (
     .dbg_received(dbg_received),.dbg_committed(dbg_committed),
     .dbg_file(dbg_file),.dbg_fault(dbg_fault),
-    .power_ok(ps_ready), .bridge_clk(clk_74a), .bridge_wr(bridge_wr && !image_in_ram), .bridge_addr(bridge_addr),
+    .power_ok(ps_ready), .bridge_clk(clk_74a), .bridge_wr(bridge_wr && !boot_sealed), .bridge_addr(bridge_addr),
     .bridge_wr_data(bridge_wr_data), .clk(CLK), .mem_clk(CLK_MEM),
     .mem_ready(memory_ready), .run(RST_N), .rom_cs(!ROMCS_N), .kanji(ROM_SEL),
     .pa(PA), .image_error(bios_error), .loaded(bios_loaded), .rom_wait(rom_wait),

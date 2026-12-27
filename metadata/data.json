@@ -74,6 +74,21 @@
         ],
         "size_maximum": 1058044848,
         "address": "0x37000000"
+      },
+      {
+        "name": "Opera Boot",
+        "id": 5,
+        "required": false,
+        "parameters": "0x08",
+        "nonvolatile": false,
+        "deferload": false,
+        "filename": "opera_boot.rom",
+        "extensions": [
+          "rom"
+        ],
+        "size_exact": 131072,
+        "size_maximum": 131072,
+        "address": "0x10100000"
       }
     ]
   }

@@ -6,11 +6,11 @@
         "3do"
       ],
       "shortname": "3DO",
-      "description": "3DO NTSC for Analogue Pocket | Beta v1",
+      "description": "3DO NTSC for Analogue Pocket | Beta v2",
       "author": "RetroDriven",
       "url": "https://github.com/RetroDriven",
-      "version": "1.0.0-beta.1",
-      "date_release": "2026-12-23"
+      "version": "1.0.0-beta.2",
+      "date_release": "2026-12-25"
     },
     "framework": {
       "target_product": "Analogue Pocket",
