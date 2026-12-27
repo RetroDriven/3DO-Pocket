@@ -1,25 +1,40 @@
 # 3DO for the Analogue Pocket
 
-**Pocket Firmware **2.3 or newer**
+Pocket firmware **2.3 or newer**
 
-Play single-track 3DO games on the Analogue Pocket or Dock. This port of [3DO for MiSTer](https://github.com/MiSTer-devel/3DO_MiSTer) supports ISO and BIN/CUE images, per-game saves and disc changes. Some games may run slowly or have video and audio issues. Please report any issues that you find.
+The included [Opera Boot](opera-boot/README.md) starts games without a retail BIOS. **Opera Boot takes priority when both ROMs are present.** You can leave your retail BIOS on the card.
+
+Play single-track 3DO games on the Analogue Pocket or Dock. This port of [3DO for MiSTer](https://github.com/MiSTer-devel/3DO_MiSTer) supports ISO and BIN/CUE images, per-game saves and disc changes. Some games run slowly or have video and audio issues.
+
+![Rewired startup screen showing a 3DO console and FPGA above the words 3DO Pocket](docs/rewired.png)
 
 ## Quick start
 
-1. Back up your saves. Extract the Zip file from the latest Release to the **root** of the microSD card. Merge the files/folders. You should see `Cores/RetroDriven.3DO/core.json` directly under the card root.
-2. Rename your own **Panasonic FZ-1 BIOS** from `panafz1.bin` to **`cd_bios.rom`**. Place it in **`Assets/3do/common/`**. The BIOS is required to boot.
-3. Put your game images in the same folder or in subfolders. For a BIN/CUE pair, keep both files together.
-4. Safely eject the card and insert it into your Pocket. Open **openFPGA → 3DO**, select **RetroDriven.3DO** if prompted, then choose an ISO or CUE. The BIOS animation starts automatically.
+1. Back up your saves. Extract `RetroDriven.3DO-1.0.0-beta.2.zip` to the **root** of the microSD card. Merge the folders. You should see `Cores/RetroDriven.3DO/core.json` directly under the card root.
+2. Check that **`Assets/3do/common/opera_boot.rom`** extracted with the core. It is ready to use. See [Choosing a BIOS](#choosing-a-bios) to use the original animation.
+3. Put your game images in `Assets/3do/common/` or in subfolders. For a BIN/CUE pair, keep both files together.
+4. Safely eject the card and insert it into your Pocket. Open **openFPGA → 3DO**, select **RetroDriven.3DO** if prompted, then choose an ISO or CUE. Startup is automatic.
 
-The install ZIP contains the core and platform files. Supply your own BIOS and games. GitHub's **Code → Download ZIP** gives you the project source. Use the **Pocket install ZIP** for your card.
+Use the **Pocket install ZIP** for your card. GitHub’s **Code → Download ZIP** gives you the project source. Supply your own games.
 
-### Which BIOS should I use?
+### Choosing a BIOS
+
+| Startup | What to put in `Assets/3do/common/` |
+| --- | --- |
+| **Opera Boot** (default) | Keep the included `opera_boot.rom` (131,072 bytes). An existing `cd_bios.rom` can stay beside it. |
+| **Retail** with the original animation | Keep your FZ-1 BIOS as `cd_bios.rom`. Rename `opera_boot.rom` to `opera_boot.rom.bak` or move it off the card. |
+
+Choose **Quit** before changing files. Relaunch the core to load your choice. **Reset Game** reuses the current ROM. Restore the name `opera_boot.rom` to switch back to Opera Boot. Reinstalling the full ZIP restores the Rewired screen and makes Opera Boot active again.
+
+Both choices use the same per-game saves. A game can display its own 3DO logo after the Opera Boot screen. If neither ROM is present the core cannot start.
+
+#### Optional retail BIOS
 
 | Check | Tested BIOS |
 | --- | --- |
 | Model | Panasonic 3DO FZ-1, NTSC |
 | Common filename | `panafz1.bin` |
-| Required path on the card | `Assets/3do/common/cd_bios.rom` |
+| Retail BIOS path | `Assets/3do/common/cd_bios.rom` |
 | Exact size | 1,048,576 bytes (1 MiB) |
 | MD5 | `f47264dd47fe30f73ab3c010015c155b` |
 
@@ -42,17 +57,19 @@ Open PowerShell in the card's `Assets/3do/common` folder. Run these commands and
 ```text
 microSD/
 ├── Assets/3do/common/
-│   ├── cd_bios.rom
-│   ├── Game.iso
-│   ├── Another Game.bin
-│   ├── Another Game.cue
+│   ├── opera_boot.rom              (included)
+│   ├── cd_bios.rom                 (optional retail fallback)
+│   ├── Example.iso
+│   └── Another Game/
+│       ├── Another Game.bin
+│       └── Another Game.cue
 ├── Cores/RetroDriven.3DO/
 │   ├── bitstream.rbf_r
 │   ├── core.json
 │   └── … other core files
 ├── Platforms/3do.json
 └── Saves/3do/common/
-    └── Game.sav                 (created after saving and quitting)
+    └── Example.sav                 (created after saving and quitting)
 ```
 
 ## Game formats
@@ -65,7 +82,7 @@ microSD/
 Only the CUE appears in the picker for a pair. Its FILE line must match the BIN filename exactly, including spaces and extension. Here is an example for a raw Mode 1 image with 2,352 bytes per sector.
 
 ```text
-FILE "Game.bin" BINARY
+FILE "Another Game.bin" BINARY
   TRACK 01 MODE1/2352
     INDEX 01 00:00:00
 ```
@@ -93,8 +110,7 @@ Open the Pocket menu during play. Close it after choosing a game, disc or reset 
 | **Load Game** | Start a different title with its own save. Quit first if you need to write your current save to the card. |
 | **Load Disc** | Respond to an in-game disc prompt while keeping the original game's save. |
 | **Screen Size** | Change the display during play. Your selection persists. |
-| **Reset Game** | Restart the selected disc, including after a reset to the BIOS. |
-| **Reset Core to BIOS** | Start the BIOS with the virtual tray empty. Use Load Game to select a title. |
+| **Reset Game** | Restart the current game with the disc inserted. |
 
 ### Screen Size
 
@@ -111,7 +127,7 @@ Both crop modes remove 20 lines at the top and 22 at the bottom, leaving 198 of 
 
 **Save inside the game, wait for it to finish, then choose Quit in the Pocket menu.** Quit writes the game's 32 KiB of NVRAM to the card. Reset keeps NVRAM in memory. Use Quit before powering off, removing the card or switching games when progress matters.
 
-A game at `Assets/3do/common/Game.iso` uses `Saves/3do/common/Game.sav`. Keep game filenames and folders stable. Give unrelated titles different base names. Pocket sleep and save states are unsupported.
+A game at `Assets/3do/common/Example.iso` uses `Saves/3do/common/Example.sav`. Keep game filenames and folders stable. Give unrelated titles different base names. Older shared `post.sav` files are not imported automatically. Pocket sleep and save states are unsupported.
 
 ## Changing discs
 
@@ -124,8 +140,8 @@ A game at `Assets/3do/common/Game.iso` uses `Saves/3do/common/Game.sav`. Keep ga
 
 | Symptom | First check |
 | --- | --- |
-| Black screen at startup | Check firmware, the exact BIOS path, size and MD5. Check that the ZIP was extracted to the card root. |
-| BIOS plays but the game never starts | Check the image format and the quoted BIN filename. Quit, reopen the core and select the ISO or CUE again. |
+| Black screen at startup | Re-extract the install ZIP to the card root. Check the Pocket firmware version. Verify the file sizes and relaunch the core with one known-good ROM. |
+| Startup screen stays visible | Check the image format and the quoted BIN filename. Quit, reopen the core and select the ISO or CUE again. |
 | Game is missing from the picker | A BIN needs its matching CUE. Extract archives before copying them to the card. |
 | Save appears empty | Check the original game name, folder and starting disc. Confirm that you used Quit after saving. |
 
@@ -144,8 +160,8 @@ These read-only hexadecimal values help diagnose stalls. Photograph Core Setting
 
 </details>
 
-For bug reports, include the core and Pocket firmware versions, game title, region, format, steps to reproduce and what happens after a fresh launch. For slowdowns, mention where they start and whether audio also slows. Please leave BIOS files, game images and saves out of reports.
+For bug reports, include the selected BIOS, core and Pocket firmware versions, game title, region, format, steps to reproduce and what happens after a fresh launch. For slowdowns, mention where they start and whether audio also slows. Please leave BIOS files, game images and saves out of reports.
 
 ## Credits
 
-Thanks to the [3DO for MiSTer contributors](https://github.com/MiSTer-devel/3DO_MiSTer), the [Analogue openFPGA framework](https://github.com/open-fpga/core-template) and Pocket testers. See [source origins and notices](NOTICES.md).
+Thanks to [trapexit and the Opera Boot contributors](https://github.com/trapexit/opera-boot), the [3DO for MiSTer contributors](https://github.com/MiSTer-devel/3DO_MiSTer), the [Analogue openFPGA framework](https://github.com/open-fpga/core-template) and Pocket testers. See [source origins and notices](NOTICES.md).
